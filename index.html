@@ -1,82 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>Universe Named Hajar</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>Universe Named Hajar</title>
 <style>
-:root{--navy:#071426;--navy2:#0c2038;--silver:#dce6f2;--blue:#8fc7ef;--muted:#9aabc0;--line:rgba(220,230,242,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#183653 0%,#09182b 45%,#050d18 100%);color:var(--silver);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-button{font:inherit}.stars{position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(1px 1px at 10% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 80% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 45% 70%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 82%,#fff 98%,transparent),radial-gradient(1px 1px at 25% 88%,#fff 98%,transparent);background-size:230px 210px}
-main{position:relative;z-index:1}.screen{min-height:100svh;padding:34px 20px;display:none;align-items:center;justify-content:center}.screen.active{display:flex}.panel{width:min(900px,100%);margin:auto;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--blue)}h1,h2,p{margin-top:0}h1{font-size:clamp(42px,9vw,90px);font-weight:400;line-height:.95;letter-spacing:-.045em;margin:18px 0}h2{font-size:clamp(30px,6vw,54px);font-weight:400;margin:10px 0 24px}.sub{color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.ornament{color:var(--blue);letter-spacing:.5em;margin:22px 0}.field{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}.field input{background:#ffffff0b;border:1px solid var(--line);padding:14px 16px;color:white;border-radius:2px;width:min(280px,75vw);text-align:center}.btn{border:1px solid #b9d7ee88;color:#edf6ff;background:linear-gradient(135deg,#183b5a,#0b1c30);padding:13px 22px;letter-spacing:.13em;text-transform:uppercase;font:11px Arial,sans-serif;cursor:pointer;transition:.25s}.btn:hover{background:#254f70;transform:translateY(-2px)}.error{color:#f0a9b2;min-height:20px;font:12px Arial,sans-serif;margin-top:12px}
-.cover-frame{position:relative;width:min(430px,88vw);margin:24px auto;padding:12px;border:1px solid #dce6f277;box-shadow:0 22px 80px #0008;background:linear-gradient(145deg,#ffffff12,#ffffff02)}.cover-frame img{width:100%;display:block;max-height:64svh;object-fit:cover}.cover-frame:after{content:"";position:absolute;inset:6px;border:1px solid #dce6f244;pointer-events:none}.cover-copy{position:absolute;inset:20px 20px auto;text-align:left;text-shadow:0 2px 12px #000}.cover-copy strong{display:block;font:10px Arial,sans-serif;letter-spacing:.25em}.cover-copy span{display:block;font-size:clamp(24px,6vw,38px);margin-top:8px}
-.section{display:none;padding:85px 20px;min-height:80svh;align-items:center;justify-content:center}.section-inner{width:min(900px,100%);text-align:center}.letter{max-width:720px;margin:30px auto 0;font-size:clamp(19px,3.7vw,27px);line-height:1.9;color:#e5edf7;min-height:180px;white-space:pre-wrap}.divider{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);margin:28px auto}
-.memory-stage{width:min(780px,100%);margin:28px auto}.memory-main{height:min(58vh,500px);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:10px;background:#ffffff08}.memory-main img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 55px #0008}.memory-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px}.memory-caption{font-size:clamp(16px,3vw,22px);line-height:1.6;max-width:700px;margin:32px auto 0;color:#dce9f6}
-.flipbook{width:min(780px,100%);margin:30px auto 0}.book-spread{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:1200px}.trait-page{min-height:290px;border:1px solid var(--line);background:linear-gradient(145deg,#142b44,#091729);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:14px;animation:turn .65s ease both}.trait-page img{width:100%;height:150px;object-fit:cover;border:1px solid #dce6f244}.trait-page h3{font-size:clamp(17px,3vw,24px);font-weight:400;margin:0}.trait-page small{font:10px Arial,sans-serif;letter-spacing:.22em;color:var(--blue)}@keyframes turn{from{opacity:.15;transform:rotateY(-18deg) translateX(15px)}to{opacity:1;transform:none}}.book-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}.book-count{font:11px Arial,sans-serif;letter-spacing:.18em;color:var(--muted);min-width:90px}
-.closing{font-size:clamp(19px,3.5vw,27px);line-height:1.8;max-width:650px;margin:20px auto;color:#dce8f4}
-@media(max-width:560px){.book-spread{gap:7px}.trait-page{min-height:245px;padding:9px;gap:10px}.trait-page img{height:115px}.section{padding:65px 16px}.cover-frame{width:min(360px,90vw)}}
-</style>
-</head>
-<body>
-<div class="stars"></div>
-<main>
-<section class="screen active" id="gate"><div class="panel">
-<div class="eyebrow">A little universe, made for you</div><div class="ornament">✦ ✧ ✦</div>
-<h1>Universe<br>Named Hajar</h1><p class="sub">A secret birthday edition · Sweet 22</p>
-<div class="field"><input id="password" type="password" placeholder="Enter the secret phrase" autocomplete="off"><button class="btn" id="unlock">Unlock</button></div>
-<div class="error" id="error"></div></div></section>
-<section class="screen" id="cover"><div class="panel">
-<div class="eyebrow">Special Birthday Edition</div>
-<div class="cover-frame"><img id="coverImage" alt="Hajar's magazine cover"><div class="cover-copy"><strong>THE GIRL OF THE YEAR</strong><span>UNIVERSE<br>NAMED HAJAR</span><strong style="margin-top:12px">BIRTHDAY GIRL · SWEET 22</strong></div></div>
-<p class="sub">The universe looks a little brighter with you in it.</p><button class="btn" id="begin">Enter the universe</button></div></section>
-<section class="section" id="letter"><div class="section-inner"><div class="eyebrow">A note from the heart</div><h2>Things I Love About You</h2><div class="divider"></div><p class="letter" id="letterText"></p><button class="btn" id="toMemories">Our memories</button></div></section>
-<section class="section" id="memories"><div class="section-inner"><div class="eyebrow">Little moments, forever</div><h2>Our Memories</h2><div class="memory-stage"><div class="memory-main"><img id="memoryImage" alt="A shared memory"></div><div class="memory-controls"><button class="btn" id="prevMemory">Previous</button><span class="book-count" id="memoryCount">01 / 08</span><button class="btn" id="nextMemory">Next</button></div></div><p class="memory-caption" id="memoryCaption" hidden>I'm in love with all our memories, and as long as we're together, we'll make many more.</p><button class="btn" id="toTraits" hidden>The Art of Being Hajar</button></div></section>
-<section class="section" id="traits"><div class="section-inner"><div class="eyebrow">Twenty-two reasons to celebrate you</div><h2>The Art of Being Hajar</h2><div class="flipbook"><div class="book-spread" id="bookSpread"></div><div class="book-controls"><button class="btn" id="prevSpread">Back</button><span class="book-count" id="spreadCount">01 / 11</span><button class="btn" id="nextSpread">Next</button><button class="btn" id="autoFlip">Auto flip</button></div></div><button class="btn" id="toEnd" style="margin-top:28px">The next chapter</button></div></section>
-<section class="section" id="end"><div class="section-inner"><div class="eyebrow">To all the chapters still waiting</div><h2>The Next Chapter</h2><div class="divider"></div><p class="closing">May this year bring you beautiful surprises, endless laughter, and all the love your heart can hold. Happy Sweet 22, Hajar.</p><div class="ornament">✦ ✧ ✦</div><p class="sub">Your universe is only getting bigger.</p></div></section>
-<audio id="song" preload="none"></audio>
-</main>
+:root{--bg:#061321;--panel:#0d2137;--silver:#e5edf6;--blue:#9bcdf0;--muted:#9bacc0;--line:#ffffff35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b3b59 0,#0a1a2d 45%,#040b13 100%);color:var(--silver);font-family:Georgia,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 18%,white 98%,transparent),radial-gradient(1px 1px at 80% 12%,white 98%,transparent),radial-gradient(1px 1px at 42% 70%,white 98%,transparent),radial-gradient(1px 1px at 90% 85%,white 98%,transparent);background-size:220px 210px}
+main{position:relative;z-index:1}.screen{display:none;min-height:100svh;padding:34px 18px;align-items:center;justify-content:center;text-align:center}.screen.active{display:flex}.inner{width:min(900px,100%);margin:auto}.eyebrow,.sub,.btn,.count{font:11px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase}.eyebrow{color:var(--blue)}.sub,.count{color:var(--muted)}h1{font-size:clamp(46px,10vw,92px);font-weight:400;line-height:.95;margin:22px 0}h2{font-size:clamp(32px,7vw,58px);font-weight:400;margin:14px 0 24px}.ornament{color:var(--blue);letter-spacing:.5em;margin:25px}.btn{border:1px solid #b9d7ee88;background:linear-gradient(135deg,#1b3c5b,#0b1b2d);color:white;padding:13px 19px;cursor:pointer;margin:5px;transition:.2s}.btn:hover{background:#285274;transform:translateY(-2px)}input{background:#ffffff0c;border:1px solid var(--line);color:white;padding:14px;text-align:center;width:min(270px,75vw);font-size:16px}.error{color:#f2aab3;font:13px Arial,sans-serif;min-height:20px;margin:12px}
+.cover{width:min(420px,88vw);margin:25px auto;padding:10px;border:1px solid #dce6f277;background:#ffffff0a;box-shadow:0 20px 70px #0009;position:relative}.cover img{width:100%;max-height:64svh;object-fit:cover;display:block}.coverwords{position:absolute;inset:24px;text-align:left;text-shadow:0 2px 14px #000;font:11px Arial,sans-serif;letter-spacing:.2em}.coverwords b{display:block;font-size:clamp(23px,6vw,37px);font-family:Georgia;margin:9px 0}
+.section{display:none;min-height:90svh;padding:75px 18px;align-items:center;justify-content:center}.section.active{display:flex}.sectioninner{width:min(850px,100%);text-align:center}.rule{height:1px;width:90px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--blue),transparent)}.letter{max-width:730px;margin:25px auto;min-height:170px;font-size:clamp(19px,4vw,27px);line-height:1.95;white-space:pre-wrap}
+.photo{height:min(58vh,500px);border:1px solid var(--line);padding:10px;background:#ffffff09;display:flex;align-items:center;justify-content:center}.photo img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 15px 45px #0009}.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px}.caption{font-size:clamp(17px,3.5vw,23px);line-height:1.7;max-width:700px;margin:28px auto}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px auto;perspective:1000px}.page{min-width:0;min-height:300px;padding:12px;border:1px solid var(--line);background:linear-gradient(145deg,#17324e,#091729);display:flex;flex-direction:column;justify-content:center;gap:13px;animation:turn .55s ease both}.page img{width:100%;height:165px;object-fit:cover}.page h3{font-weight:400;font-size:clamp(16px,3vw,23px);margin:0}.page small{font:10px Arial;color:var(--blue);letter-spacing:.2em}@keyframes turn{from{opacity:0;transform:rotateY(-20deg)}to{opacity:1;transform:none}}
+@media(max-width:560px){.page{min-height:235px;padding:8px;gap:9px}.page img{height:115px}.section{padding:60px 14px}}
+</style></head>
+<body><main>
+<section class="screen active" id="gate"><div class="inner"><div class="eyebrow">A little universe, made for you</div><div class="ornament">✦ ✧ ✦</div><h1>Universe<br>Named Hajar</h1><p class="sub">A secret birthday edition · Sweet 22</p><div><input id="password" type="password" placeholder="Enter the secret phrase"><button class="btn" id="unlock">Unlock</button></div><div class="error" id="error"></div></div></section>
+<section class="screen" id="coverScreen"><div class="inner"><div class="eyebrow">Special Birthday Edition</div><div class="cover"><img id="coverImage" alt="Hajar's cover portrait"><div class="coverwords">THE GIRL OF THE YEAR<b>UNIVERSE<br>NAMED HAJAR</b>BIRTHDAY GIRL · SWEET 22</div></div><p class="sub">The universe looks brighter with you in it.</p><button class="btn" id="enter">Enter the universe</button></div></section>
+<section class="section" id="letter"><div class="sectioninner"><div class="eyebrow">A note from the heart</div><h2>Things I Love About You</h2><div class="rule"></div><p class="letter" id="letterText"></p><button class="btn" id="goMemories">Our Memories</button></div></section>
+<section class="section" id="memories"><div class="sectioninner"><div class="eyebrow">Little moments, forever</div><h2>Our Memories</h2><div class="photo"><img id="memoryImage" alt="A shared memory"></div><div class="controls"><button class="btn" id="prevMemory">Previous</button><span class="count" id="memoryCount">01 / 08</span><button class="btn" id="nextMemory">Next</button></div><p class="caption" id="memoryCaption" hidden>I'm in love with all our memories, and as long as we're together, we'll make many more.</p><button class="btn" id="goTraits" hidden>The Art of Being Hajar</button></div></section>
+<section class="section" id="traits"><div class="sectioninner"><div class="eyebrow">Twenty-two reasons to celebrate you</div><h2>The Art of Being Hajar</h2><div class="spread" id="spread"></div><div class="controls"><button class="btn" id="prevSpread">Back</button><span class="count" id="spreadCount">01 / 11</span><button class="btn" id="nextSpread">Next</button><button class="btn" id="auto">Auto flip</button></div><button class="btn" id="end">The Next Chapter</button></div></section>
+<section class="section" id="ending"><div class="sectioninner"><div class="eyebrow">To all the chapters still waiting</div><h2>The Next Chapter</h2><div class="rule"></div><p class="caption">May this year bring you beautiful surprises, endless laughter, and all the love your heart can hold. Happy Sweet 22, Hajar.</p><div class="ornament">✦ ✧ ✦</div><p class="sub">Your universe is only getting bigger.</p></div></section>
+<audio id="song" preload="none"></audio></main>
 <script>
-/* Files are discovered from the public GitHub repository automatically.
-   Put images in folders: cover/, memories/, hajar/ and audio in audio/.
-   Keep the original filenames; no renaming is needed. */
-const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '';
-const pathParts = location.pathname.split('/').filter(Boolean);
-const repo = location.hostname.endsWith('.github.io') ? (pathParts[0] || owner+'.github.io') : '';
-const apiBase = owner && repo ? `https://api.github.com/repos/${owner}/${repo}/contents/` : '';
-const PASSWORD = 'من حبيبتك';
-const LETTER = 'كل سنه وانتي طيبه يهجورتي انا بجد بحبك و بحب اختارك كل مره انتي الي تشير معايا كل حاجه ف حياتي و بحب صوتك و ضحكتك و مناكفتك فياااا و بحب وقتنا سوا حتى لو بنلف ف الكليه منغير هدف مش محتاجه اكيد يوم عشان اقولك قد ايه بحبك عشان بحبك كل يوم و كل سنه وانتي البت بتاعي 🌹';
-const traits = ['A Heart Full of Kindness','Effortless Elegance','A Smile That Lights Up Rooms','Beautifully Strong','One of a Kind','A Little Bit of Magic','Naturally Charming','A Voice Worth Listening To','Unforgettable Energy','A Mind Full of Dreams','Soft-Hearted, Yet Strong','The Perfect Kind of Chaos','A Beauty Beyond Appearances','A Laugh Worth Remembering','Quietly Extraordinary','A Touch of Class','A Soul Full of Warmth','Beautifully Unpredictable','A Friend Worth Keeping','A Natural Mood Lifter','Simply Irreplaceable','Entirely, Unapologetically Hajar'];
-let memories=[], portraits=[], memoryIndex=0, spreadIndex=0, flipTimer=null, songStarted=false;
+const PASSWORD='من حبيبتك';
+const LETTER='كل سنه وانتي طيبه يهجورتي انا بجد بحبك و بحب اختارك كل مره انتي الي تشير معايا كل حاجه ف حياتي و بحب صوتك و ضحكتك و مناكفتك فياااا و بحب وقتنا سوا حتى لو بنلف ف الكليه منغير هدف مش محتاجه اكيد يوم عشان اقولك قد ايه بحبك عشان بحبك كل يوم و كل سنه وانتي البت بتاعي 🌹';
+const traits=['A Heart Full of Kindness','Effortless Elegance','A Smile That Lights Up Rooms','Beautifully Strong','One of a Kind','A Little Bit of Magic','Naturally Charming','A Voice Worth Listening To','Unforgettable Energy','A Mind Full of Dreams','Soft-Hearted, Yet Strong','The Perfect Kind of Chaos','A Beauty Beyond Appearances','A Laugh Worth Remembering','Quietly Extraordinary','A Touch of Class','A Soul Full of Warmth','Beautifully Unpredictable','A Friend Worth Keeping','A Natural Mood Lifter','Simply Irreplaceable','Entirely, Unapologetically Hajar'];
 const $=id=>document.getElementById(id);
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.style.display='none');const el=$(id);el.style.display='flex';el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-async function listFolder(folder){if(!apiBase)return [];try{const r=await fetch(apiBase+folder);if(!r.ok)return [];const a=await r.json();return a.filter(x=>x.type==='file');}catch(e){return [];}}
-function isImage(x){return /\.(jpe?g|png|webp|gif)$/i.test(x.name)}
-async function loadAssets(){
- const [c,m,h,a]=await Promise.all(['cover','memories','hajar','audio'].map(listFolder));
- const cover=c.find(isImage);if(cover)$('coverImage').src=cover.download_url;
- memories=m.filter(isImage).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));
- portraits=h.filter(isImage).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));
- const song=a.find(x=>/\.(mp3|m4a|ogg|wav)$/i.test(x.name));if(song)$('song').src=song.download_url;
- if(memories.length){renderMemory();}else{$('memoryCount').textContent='Add photos to memories/';}
- renderSpread();
-}
-function startSong(){if(songStarted)return;songStarted=true;if($('song').src){$('song').play().catch(()=>{});}}
-$('unlock').onclick=()=>{if($('password').value!==PASSWORD){$('error').textContent='That is not the secret phrase. Try again.';return;}$('error').textContent='';startSong();show('cover');};
-$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
-$('begin').onclick=()=>{show('letter');typeLetter();};
-function typeLetter(){const el=$('letterText');if(el.dataset.done)return;el.dataset.done='1';let i=0;const timer=setInterval(()=>{el.textContent=LETTER.slice(0,++i);if(i>=LETTER.length)clearInterval(timer)},34);}
-$('toMemories').onclick=()=>show('memories');
-function renderMemory(){if(!memories.length)return;$('memoryImage').src=memories[memoryIndex].download_url;$('memoryCount').textContent=String(memoryIndex+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');}
-function memoryStep(n){if(!memories.length)return;memoryIndex=(memoryIndex+n+memories.length)%memories.length;renderMemory();if(memoryIndex===memories.length-1){$('memoryCaption').hidden=false;$('toTraits').hidden=false;}}
-$('prevMemory').onclick=()=>memoryStep(-1);$('nextMemory').onclick=()=>{memoryStep(1);if(memoryIndex===memories.length-1){$('memoryCaption').hidden=false;$('toTraits').hidden=false;}};
-$('toTraits').onclick=()=>show('traits');
-function renderSpread(){const root=$('bookSpread');root.innerHTML='';for(let j=0;j<2;j++){const idx=spreadIndex*2+j;if(idx>=traits.length)continue;const card=document.createElement('article');card.className='trait-page';const img=document.createElement('img');img.alt='Hajar';if(portraits.length)img.src=portraits[idx%portraits.length].download_url;else{img.style.display='none';}const small=document.createElement('small');small.textContent=String(idx+1).padStart(2,'0')+' / 22';const title=document.createElement('h3');title.textContent=traits[idx];card.append(img,small,title);root.append(card);} $('spreadCount').textContent=String(spreadIndex+1).padStart(2,'0')+' / 11';}
-function stopFlip(){if(flipTimer){clearInterval(flipTimer);flipTimer=null;}$('autoFlip').textContent='Auto flip';}
-function stepSpread(n){spreadIndex=(spreadIndex+n+11)%11;renderSpread();if(spreadIndex===10)stopFlip();}
-$('prevSpread').onclick=()=>{stopFlip();stepSpread(-1)};$('nextSpread').onclick=()=>{stopFlip();stepSpread(1)};
-$('autoFlip').onclick=()=>{if(flipTimer){stopFlip();return;}$('autoFlip').textContent='Pause';flipTimer=setInterval(()=>stepSpread(1),4200);};
-$('toEnd').onclick=()=>{stopFlip();show('end')};
-loadAssets();
-</script>
-</body></html>
+const owner=location.hostname.split('.')[0],parts=location.pathname.split('/').filter(Boolean),repo=parts[0]||'';
+const api=`https://api.github.com/repos/${owner}/${repo}/contents/`;
+let memories=[],portraits=[],mi=0,si=0,timer=null,started=false;
+function show(id){document.querySelectorAll('.screen,.section').forEach(x=>{x.classList.remove('active');x.style.display='none'});$(id).classList.add('active');$(id).style.display='flex';scrollTo({top:0,behavior:'smooth'})}
+async function folder(path){try{let r=await fetch(api+path);if(!r.ok)return[];let a=await r.json();return a.filter(x=>x.type==='file')}catch(e){return[]}}
+const isImg=x=>/\.(jpe?g|png|webp|gif)$/i.test(x.name);
+async function load(){let [c,m,h,a]=await Promise.all([folder('cover/cover'),folder('cover/memories'),folder('cover/hajar'),folder('cover/audio')]);let cover=c.find(isImg);if(cover)$('coverImage').src=cover.download_url;memories=m.filter(isImg).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));portraits=h.filter(isImg).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));let audio=a.find(x=>/\.(mp3|m4a|ogg|wav)$/i.test(x.name));if(audio)$('song').src=audio.download_url;drawMemory();drawSpread()}
+function play(){if(started)return;started=true;if($('song').src)$('song').play().catch(()=>{})}
+$('unlock').onclick=()=>{if($('password').value!==PASSWORD){$('error').textContent='That is not the secret phrase. Try again.';return}$('error').textContent='';play();show('coverScreen')};
+$('password').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()};
+$('enter').onclick=()=>{show('letter');if(!$('letterText').dataset.done){$('letterText').dataset.done='1';let i=0,t=setInterval(()=>{$('letterText').textContent=LETTER.slice(0,++i);if(i>=LETTER.length)clearInterval(t)},34)}};
+$('goMemories').onclick=()=>show('memories');
+function drawMemory(){if(!memories.length){$('memoryCount').textContent='No photos found';return}$('memoryImage').src=memories[mi].download_url;$('memoryCount').textContent=String(mi+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');$('memoryCaption').hidden=mi!==memories.length-1;$('goTraits').hidden=mi!==memories.length-1}
+function stepMemory(n){if(!memories.length)return;mi=Math.max(0,Math.min(memories.length-1,mi+n));drawMemory()}
+$('prevMemory').onclick=()=>stepMemory(-1);$('nextMemory').onclick=()=>stepMemory(1);$('goTraits').onclick=()=>show('traits');
+function drawSpread(){let root=$('spread');root.innerHTML='';for(let j=0;j<2;j++){let n=si*2+j;if(n>=22)continue;let el=document.createElement('article');el.className='page';let img=document.createElement('img');img.alt='Hajar';if(portraits.length)img.src=portraits[n%portraits.length].download_url;else img.hidden=true;let small=document.createElement('small');small.textContent=String(n+1).padStart(2,'0')+' / 22';let h=document.createElement('h3');h.textContent=traits[n];el.append(img,small,h);root.append(el)}$('spreadCount').textContent=String(si+1).padStart(2,'0')+' / 11'}
+function stop(){if(timer){clearInterval(timer);timer=null}$('auto').textContent='Auto flip'}
+function step(n){si=Math.max(0,Math.min(10,si+n));drawSpread();if(si===10)stop()}
+$('prevSpread').onclick=()=>{stop();step(-1)};$('nextSpread').onclick=()=>{stop();step(1)};$('auto').onclick=()=>{if(timer){stop();return}$('auto').textContent='Pause';timer=setInterval(()=>{if(si>=10){stop();return}step(1)},4200)};
+$('end').onclick=()=>{stop();show('ending')};
+load();
+</script></body></html>
